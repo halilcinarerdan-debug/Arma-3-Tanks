@@ -43,6 +43,7 @@ class CfgFunctions {
             class leoSetRange {};
             class rangeText4 {};
             class isDisabled {};
+            class classChain {};
             class ballEnv {};
             class ballInput {};
             class drawStationLeo2Ball {};

@@ -183,6 +183,12 @@ Doğrulanmadı: `ace_weather_currentTemperature` adı ve `ambientTemperature` d�
 - **Menu yatay / dikey konum (%)**: ekran genişliği/yüksekliğinin yüzdesi kadar kaydırır (0 = ortalı; yatay + sağa, dikey + aşağı).
 - **Nisangah plakalari yukseklik (%)**: sol/sağ plakaların üst kenardan uzaklığı (17 = varsayılan). Boyutu ayrıca "Nisangah plaka boyutu".
 
+## Yeniden dokulanmış / yeniden adlandırılmış araçlar (miras)
+
+Profil eşleşmesi aracın kendi sınıf adına, bulunamazsa **atalarına** (miras zincirine) bakar. Örneğin `arac_9: CUP_O_T72_RU` adında `t72` geçmese de
+ata `CUP_O_T72_RU` olduğu için T72 profili uygulanır; `arac_13: arac_9` gibi çok katlı miras da çalışır. Dokular (hiddenSelectionsTextures, TextureSources) menüyü etkilemez.
+RPT satırı `[SB_TankUI] arac=… profil=… miras=[…]` zinciri gösterir. "Sinif eslestirme" ve "Devre disi araclar" ayarları da zinciri tarar.
+
 ## Bazı araçlarda kapatma
 
 CBA → Steel Tank UI → **Devre disi araclar** (client): virgül/noktalı virgülle ayrılmış girdiler. Profil adı (`Leopard2`, `T72B3`, `M1A2`, `T90`...) o profildeki tüm araçları, başka bir yazı sınıf adının küçük harfli bir parçasını kapatır

@@ -6,11 +6,11 @@
 params ["_veh"];
 private _list = missionNamespace getVariable ["SB_TankUI_disabled", ""];
 if (_list == "") exitWith {false};
-private _type = toLower typeOf _veh;
+private _chain = [_veh] call SB_fnc_classChain;
 private _pname = toLower configName ([_veh] call SB_fnc_getProfile);
 private _hit = false;
 {
     private _t = toLower (trim _x);
-    if (_t != "" && {(_t == _pname) || {_t in _type}}) exitWith { _hit = true };
+    if (_t != "" && {(_t == _pname) || {(_chain findIf {_t in _x}) >= 0}}) exitWith { _hit = true };
 } forEach (_list splitString ",;");
 _hit

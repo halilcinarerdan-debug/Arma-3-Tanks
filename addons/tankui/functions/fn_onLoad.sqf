@@ -51,7 +51,7 @@ if (_pal != "") then {
 
 // Doku kapalıysa zemin zeytin yeşili yedek gövde olur; açıkken koyu zemin kalır (gövdenin arkasından dünya görünmesin)
 if !(missionNamespace getVariable ["SB_TankUI_useTextures", true]) then { (_display displayCtrl 7401) ctrlSetBackgroundColor [0.25, 0.30, 0.20, 1] };
-diag_log format ["[SB_TankUI] arac=%1 profil=%2 istasyon=%3 rol=%4", typeOf _veh, configName _profile, getText (_profile >> "station"), _role];
+diag_log format ["[SB_TankUI] arac=%1 profil=%2 istasyon=%3 rol=%4 miras=%5", typeOf _veh, configName _profile, getText (_profile >> "station"), _role, ([_veh] call SB_fnc_classChain) select [0, 6]];
 // Tanılama: fileExists sonucu (RPT)
 diag_log format ["[SB_TankUI] fileExists ring=%1 housing=%2", fileExists "\z\tank33\addons\tankui\data\ring_ca.paa", fileExists "\z\tank33\addons\tankui\data\housing_ca.paa"];
 
