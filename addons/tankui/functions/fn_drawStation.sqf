@@ -25,6 +25,13 @@ switch (_station) do {
             default { [_display] call SB_fnc_drawStationM1 };
         };
     };
+    case "CH2": {
+        switch (uiNamespace getVariable ["SB_TankUI_role", "gunner"]) do {
+            case "driver": { [_display] call SB_fnc_drawStationLeo2Driver };
+            case "commander": { [_display] call SB_fnc_drawStationCh2Cmdr };
+            default { [_display] call SB_fnc_drawStationCh2 };
+        };
+    };
     case "LEO2": {
         switch (uiNamespace getVariable ["SB_TankUI_role", "gunner"]) do {
             case "driver": { [_display] call SB_fnc_drawStationLeo2Driver };

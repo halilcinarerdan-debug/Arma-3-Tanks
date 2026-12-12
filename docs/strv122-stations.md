@@ -65,3 +65,10 @@ Termal cihaz paneli (polarite, görüş alanı, odak, parlaklık, kontrast), lam
 - `Ammo 3` (Home) = M830A1 HEAT-MP-T (MPAT); MPAT'ın tapa modu SB'de `Fuse: impact` mesajıyla değişiyor (panelde `AIR / GROUND`). Arma'da tapa seçimi yok, eklenmedi.
 - Uygulanan: M1 nişancı menzil göstergeleri başı sıfırlı 4 hane yazar (`SB_fnc_rangeText4`).
 - SB M1A2 SEP mermi tuşları (kullanıcı görüntüleri): Ammo 1 = M829A3 APFSDS-T (SABOT), Ammo 2 = M830 HEAT-T, Ammo 3 = M830A1 HEAT-MP-T (MPAT), Ammo 4 = büyük olasılıkla CAN (teyit edilmedi). Ekrandaki "HEAT / MPAT" satırı ikisini birleştirir.
+
+## Challenger 2 (GENEL BİLGİ — SB referansı yok, doğrulanmadı)
+- SB'de ekran referansı alınamadı (kılavuz PDF yok); `CH2` istasyonu M1 nişancı kitinin Challenger adlandırmasıyla uyarlamasıdır.
+- Yalnızca Arma'da karşılığı olan parçalar: ateş kontrol modu (STABILISED / POWERED / MANUAL), APFSDS / HESH / koaksiyel L94A1 seçimi ve sayaçları,
+  LOAD, LASE, RESET, LASER ARM/SAFE, AUTO/MAN menzil ve ±100. Komutan: mürettebat, taret saat şeridi, koaks/L37A2/duman sayıları, arıza lambaları, kapak, duman.
+- Savaş nişanı düğmesi yok (değeri bilmiyorum). Sürücü ekranı Leopard 2 ile ortak.
+- Sınıf eşleşmesi: `challenger2`, `challenger_2` (miras zinciri dahil). HESH, HE/HEAT sınıfı olarak seçici ve sayaçta görünür.

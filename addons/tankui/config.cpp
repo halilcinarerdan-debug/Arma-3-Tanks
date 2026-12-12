@@ -39,6 +39,8 @@ class CfgFunctions {
             class drawStationM1 {};
             class drawStationT72B3 {};
             class drawStationM1Cmdr {};
+            class drawStationCh2 {};
+            class drawStationCh2Cmdr {};
             class gpsText {};
             class leoSetRange {};
             class rangeText4 {};
@@ -144,6 +146,8 @@ class CfgSBTankUI {
             title = "CHALLENGER 2 - CREW DISPLAY";
             language = "en";
             match[] = {"challenger2", "challenger_2"};
+            palette = "t72";
+            station = "CH2";     // GENEL BILGI (SB referansi yok): stab/guc modlari, APFSDS/HESH/koaks, lazer
         };
         // Rus T serisi (hepsi station "T72" ekranını kullanır; sistem farkları aşağıdaki özelliklerle gelir).
         // fcs: 1 = T-72M1 sınıfı (lazer + elle lead, LRF modları), 2 = T-72B (1A40-1: lazer + analog balistik bilgisayar, otomatik lead),
