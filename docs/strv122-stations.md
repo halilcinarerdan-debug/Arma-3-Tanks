@@ -72,3 +72,11 @@ Termal cihaz paneli (polarite, görüş alanı, odak, parlaklık, kontrast), lam
   LOAD, LASE, RESET, LASER ARM/SAFE, AUTO/MAN menzil ve ±100. Komutan: mürettebat, taret saat şeridi, koaks/L37A2/duman sayıları, arıza lambaları, kapak, duman.
 - Savaş nişanı düğmesi yok (değeri bilmiyorum). Sürücü ekranı Leopard 2 ile ortak.
 - Sınıf eşleşmesi: `challenger2`, `challenger_2` (miras zinciri dahil). HESH, HE/HEAT sınıfı olarak seçici ve sayaçta görünür.
+
+## M60A3 (SB görüntüleri + GENEL BİLGİ — kılavuz/kontrol listesi doğrulaması yok)
+- Görüntülerden okunanlar: SB satırında `M735 APFSDS-T`; TTS termal kontrol grubu (mod, polarite, kontrast/parlaklık); dört konumlu mermi seçici kutusu
+  (yazıları okunamadı) ve `MOVING` / `STATIONARY` lambaları; balistik bilgisayar (hava sıcaklığı, rakım, menzil düğmeleri, büyük menzil kadranı); elevasyon/top/taret güç ve STAB anahtarı.
+- Ekranda yalnızca Arma'da karşılığı olanlar: STAB ON / POWER ON-STAB OFF / POWER OFF (M1 ile aynı eylemler), APFSDS-T / HEAT-T / HEP-T (HE) / koaksiyel seçimi ve sayaçları, LOAD, LASE, RESET,
+  LRF ON/OFF, AUTO/MAN menzil, ±100. Eklenmeyenler: TTS ayarları, MOVING/STATIONARY seçimi, hava sıcaklığı/rakım girişleri (Arma karşılığı yok / doğrulanmadı).
+- Mermi kutusunun gerçek konum yazıları doğrulanmadı; Arma'daki mermi sınıflarına göre üç tip gösteriliyor. Komutan: .50 cal (M85). Sürücü Leopard 2 ekranı ile ortak.
+- Eşleşme: `m60a3`, `m60` (miras zinciri dahil) → `CUP_B_M60A3_USMC`, `CUP_B_M60A3_TTS_USMC`, `CUP_I_M60A3_RACS`, `CUP_I_M60A3_TTS_RACSC` eşleşiyor (simülasyonla doğrulandı).

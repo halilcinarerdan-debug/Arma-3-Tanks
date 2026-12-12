@@ -41,6 +41,8 @@ class CfgFunctions {
             class drawStationM1Cmdr {};
             class drawStationCh2 {};
             class drawStationCh2Cmdr {};
+            class drawStationM60 {};
+            class drawStationM60Cmdr {};
             class gpsText {};
             class leoSetRange {};
             class rangeText4 {};
@@ -141,6 +143,12 @@ class CfgSBTankUI {
             ballInputs = 1; smokeArm = 1;
             bsRange = 1000;      // Leopard 2 (DE): "E 1000" tuşu (SB iç görseli)
             station = "LEO2"; // Leopard 2 ailesi (Strv 122 mantığı); gunner/commander için ISTASYON sekmesi
+        };
+        class M60A3 {
+            title = "M60A3 - CREW DISPLAY";
+            language = "en";
+            match[] = {"m60a3", "m60"};
+            station = "M60";     // SB goruntuleri + genel bilgi (kilavuz/kontrol listesi dogrulamasi yok)
         };
         class Challenger2 {
             title = "CHALLENGER 2 - CREW DISPLAY";
