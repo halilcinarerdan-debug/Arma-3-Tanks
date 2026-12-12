@@ -29,3 +29,7 @@ içerik taşmamalı. Taşma/kayma olursa ekran görüntüsünü gönderin.
 ## Miras / yeniden dokulu araçlar
 Yeniden adlandırılmış bir araca (örn. `arac_9`, ata `CUP_O_T72_RU`) binip Ctrl+T: üçüncü sekme (İSTASYON) çıkmalı, RPT'de `miras=[…]` atayı göstermeli.
 BMP-3 / MT-LB gibi tank olmayan araçlar profilsiz kalır (yalnızca Mühimmat ve Durum), beklenen davranış.
+
+## Challenger 2: yükleyici koltuğu (doğrulanmadı)
+- Komutan ekranında `fullCrew [vehicle player, "", true]` ile gunner/commander dışında bir taret koltuğu bulunursa 4. satır "LOADER" çıkar, yoksa düzen aynen kalır.
+- Oyunda kontrol: Challenger 2'ye komutan olarak bin, Ctrl+T; satır çıkmıyorsa `fullCrew [vehicle player, "", true]` sonucunu (rol ve turretPath) gönder.

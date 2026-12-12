@@ -303,8 +303,10 @@ def gauge(name, vmax, a0, a1, label_step, face, ink, labels=None, sub=0, ring=(1
                 d.line([c + s2 * face_r * 0.84, c + c2 * face_r * 0.84, c + s2 * r1, c + c2 * r1], fill=ink, width=int(2 * k))
         if i % label_step == 0:
             txt = labels[i // label_step] if labels else str(i)
-            tx, ty = c + s * face_r * 0.52, c + co * face_r * 0.52
-            f_ = font(int(34 * k), True)
+            tx, ty = c + s * face_r * 0.55, c + co * face_r * 0.55
+            fs = 34 if len(txt) <= 2 else 24                     # 1/4, 1/2, 3/4 gibi uzun etiketler üst üste binmesin
+            if n // label_step >= 8: fs = 28                      # çok etiketli kadranlarda (hız) daha küçük
+            f_ = font(int(fs * k), True)
             bb = d.textbbox((0, 0), txt, font=f_)
             d.text((tx - (bb[2] - bb[0]) / 2, ty - (bb[3] - bb[1]) / 2 - bb[1]), txt, font=f_, fill=ink)
     save(img, name)
@@ -535,6 +537,6 @@ if __name__ == "__main__":
     lens_sq(); ring_sq()
     gauge("gauge_ammo", 11, -115, 115, 2, (236, 233, 220), (24, 24, 22))
     gauge("gauge_range", 30, -100, 100, 5, (14, 15, 14), (232, 232, 224), sub=4)
-    gauge("gauge_fuel", 4, -60, 60, 1, (236, 233, 220), (24, 24, 22), labels=["E", "1/4", "1/2", "3/4", "F"], sub=3)
-    gauge("gauge_speed", 8, -120, 120, 1, (236, 233, 220), (24, 24, 22), labels=["0", "10", "20", "30", "40", "50", "60", "70", "80"], sub=4)
+    gauge("gauge_fuel", 4, -60, 60, 2, (236, 233, 220), (24, 24, 22), labels=["E", "1/2", "F"], sub=3)
+    gauge("gauge_speed", 8, -120, 120, 2, (236, 233, 220), (24, 24, 22), labels=["0", "20", "40", "60", "80"], sub=4)
     gauge_arc(); needle(); lens(); gloss(); ring(); knob(); recess(); lever(); label(); display(); tank_parts()

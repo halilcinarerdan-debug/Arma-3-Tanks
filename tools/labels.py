@@ -11,6 +11,7 @@ L = {
     "ROLE_gunner":    ("NISANCI", "GUNNER", "НАВОДЧИК", "RICHTSCHÜTZE"),
     "ROLE_commander": ("KOMUTAN", "COMMANDER", "КОМАНДИР", "KOMMANDANT"),
     "ROLE_other":     ("MURETTEBAT", "CREW", "ЭКИПАЖ", "BESATZUNG"),
+    "ROLE_loader":    ("YUKLEYICI", "LOADER", "ЗАРЯЖАЮЩИЙ", "LADESCHÜTZE"),
     "SCR_STATION":    ("ISTASYON", "STATION", "ПОСТ", "STATION"),
     "SCR_AMMO":       ("MUHIMMAT", "AMMUNITION", "БОЕКОМПЛЕКТ", "MUNITION"),
     "SCR_STATUS":     ("DURUM", "STATUS", "СОСТОЯНИЕ", "ZUSTAND"),
@@ -170,7 +171,7 @@ L.update({
 })
 
 # Svenska: ortak anahtarlar
-_SV = {"CLOSE": "STÄNG", "ROLE_driver": "FÖRARE", "ROLE_gunner": "SKYTT", "ROLE_commander": "VAGNCHEF", "ROLE_other": "BESÄTTNING",
+_SV = {"CLOSE": "STÄNG", "ROLE_driver": "FÖRARE", "ROLE_gunner": "SKYTT", "ROLE_commander": "VAGNCHEF", "ROLE_other": "BESÄTTNING", "ROLE_loader": "LADDARE",
        "SCR_STATION": "STATION", "SCR_AMMO": "AMMUNITION", "SCR_STATUS": "STATUS", "LOAD": "LADDA", "LOADING": "LADDAR...",
        "FUEL": "BRÄNSLE", "SMOKE": "RÖK", "KMH": "KM/H", "ENGINE": "MOTOR", "COL_WEAPON": "VAPEN", "COL_AMMO": "AMMUNITION",
        "COL_COUNT": "ANTAL", "L_RUN": "GÅR", "F_ENG": "MOTOR", "F_LTR": "V BAND", "F_RTR": "H BAND", "F_HULL": "SKROV", "T_ENGINE": "MOTOR", "T_LIGHT": "LJUS", "SPEED": "HASTIGHET", "LASE": "LASRA", "RESET": "AVST 0", "W_MAIN": "KAN", "W_COAX": "KSP", "T_LRFON": "LRF PÅ", "L_LRF": "LASER", "T_HATCH": "LUCKA", "L_READY": "KLAR", "L_LOADED": "LADDAD", "RANGE_M": "AVST m", "CREW_EMPTY": "TOM", "SELECT": "VÄLJ", "NO_AMMO": "INGEN AMMUNITION", "SEL_TITLE": "AMMUNITIONSVAL"}

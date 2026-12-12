@@ -21,6 +21,11 @@
         <Key ID="STR_SB_ru_ROLE_other"><Original>ЭКИПАЖ</Original></Key>
         <Key ID="STR_SB_de_ROLE_other"><Original>BESATZUNG</Original></Key>
         <Key ID="STR_SB_sv_ROLE_other"><Original>BESÄTTNING</Original></Key>
+        <Key ID="STR_SB_tr_ROLE_loader"><Original>YUKLEYICI</Original></Key>
+        <Key ID="STR_SB_en_ROLE_loader"><Original>LOADER</Original></Key>
+        <Key ID="STR_SB_ru_ROLE_loader"><Original>ЗАРЯЖАЮЩИЙ</Original></Key>
+        <Key ID="STR_SB_de_ROLE_loader"><Original>LADESCHÜTZE</Original></Key>
+        <Key ID="STR_SB_sv_ROLE_loader"><Original>LADDARE</Original></Key>
         <Key ID="STR_SB_tr_SCR_STATION"><Original>ISTASYON</Original></Key>
         <Key ID="STR_SB_en_SCR_STATION"><Original>STATION</Original></Key>
         <Key ID="STR_SB_ru_SCR_STATION"><Original>ПОСТ</Original></Key>
