@@ -382,6 +382,20 @@ def m60_gunner():
 
 
 def m60_cmdr(): return leo_cmdr("", "W_M85", "M60A3")
+def ch2_loader():
+    global PAL
+    PAL = "t72"
+    S = Scene(); frame(S, 2, [("", 2), ("", 0), ("", 1)])
+    header(S, "Challenger 2  |  " + lbl("SCR_STATION"), lbl("ROLE_loader"))
+    lamp_round(S, 3.0, 3.0, lbl("L_READY"), GREEN, 1); lamp_round(S, 6.0, 3.0, lbl("LOADING"), AMBER, 0)
+    S.txt(0.9, 5.1, 10, 0.5, lbl("CH_LOADSEL"), DIMG, 0, 0.45)
+    for k, y, on, n in [("AM_APFSDSC", 6.7, 1, "18"), ("AM_HESH", 8.3, 0, "10")]:
+        S.spr("label", 10.2, y, 18.6, 1.3); lamp_round(S, 1.5, y, "", AMBER, on); S.txt(3.2, y, 8, 0.6, lbl(k), style=0, size=0.5)
+        S.spr("display", 14.8, y, 3.4, 1.1); seven(S, 14.43, y, n, 2, 0.6)
+    push(S, 3.2, 12.0, lbl("LOAD"), (0.2, 0.6, 0.25, 1))
+    finish(S); PAL = ""; return S
+
+
 def ch2_cmdr(): return leo_cmdr("t72", "W_CMDMG", "Challenger 2")
 
 def m1_cmdr(): return leo_cmdr("m1", "W_M2", "M1A2 Abrams")
@@ -470,5 +484,5 @@ def hud():
 
 if __name__ == "__main__":
     os.makedirs(OUTDIR, exist_ok=True)
-    for name, fn in [("tablet_istasyon", station), ("tablet_muhimmat", ammo), ("tablet_durum", status), ("nisangah_hud", hud), ("surucu", driver), ("komutan", cmdr), ("leo_nisanci", leo_gunner), ("leo_komutan", leo_cmdr), ("leo_surucu", leo_driver), ("m1_nisanci", m1_gunner), ("m1_komutan", m1_cmdr), ("m1_surucu", m1_driver), ("ch2_nisanci", ch2_gunner), ("m60_nisanci", m60_gunner), ("m60_komutan", m60_cmdr), ("ch2_komutan", ch2_cmdr), ("t72b3_nisanci", t72b3), ("leo_balistik", leo_ball)]:
+    for name, fn in [("tablet_istasyon", station), ("tablet_muhimmat", ammo), ("tablet_durum", status), ("nisangah_hud", hud), ("surucu", driver), ("komutan", cmdr), ("leo_nisanci", leo_gunner), ("leo_komutan", leo_cmdr), ("leo_surucu", leo_driver), ("m1_nisanci", m1_gunner), ("m1_komutan", m1_cmdr), ("m1_surucu", m1_driver), ("ch2_nisanci", ch2_gunner), ("m60_nisanci", m60_gunner), ("m60_komutan", m60_cmdr), ("ch2_komutan", ch2_cmdr), ("ch2_yukleyici", ch2_loader), ("t72b3_nisanci", t72b3), ("leo_balistik", leo_ball)]:
         fn().im.convert("RGB").save(os.path.join(OUTDIR, name + "_" + LANG + ".png")); print("yazildi", name + "_" + LANG)

@@ -20,6 +20,11 @@ if (_want) then {
         uiNamespace setVariable ["SB_TankUI_role", [_veh, player] call SB_fnc_getRole];
         private _crew = (fullCrew _veh) select {(_x select 0) isEqualTo player};
         uiNamespace setVariable ["SB_TankUI_turret", if (_crew isEqualTo []) then {[0]} else {(_crew select 0) select 3}];
+// yükleyici kendi koltuğunun değil, ana topun (nişancı taretinin) mermisini seçer/yükler
+if ((uiNamespace getVariable ["SB_TankUI_role", ""]) == "loader") then {
+    private _g = (fullCrew _veh) select {(toLower (_x select 1)) == "gunner"};
+    uiNamespace setVariable ["SB_TankUI_turret", if (_g isEqualTo []) then {[0]} else {(_g select 0) select 3}];
+};
         "SB_TankUI_hud" cutRsc ["SB_TankUI_Hud", "PLAIN", 0, false];
     } else {
         {

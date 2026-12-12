@@ -166,6 +166,7 @@ L.update({
     "AM_HEPT":    {"tr": "HEP-T", "en": "HEP-T"},
     "W_COAXM60":  {"tr": "KOAKS 7.62", "en": "COAX 7.62"},
     "W_M85":      {"tr": ".50 CAL (M85)", "en": ".50 CAL (M85)"},
+    "CH_LOADSEL": {"tr": "MERMI SECIMI (YUKLEYICI)", "en": "ROUND SELECTION (LOADER)"},
     "M1_BS":     {"tr": "SAVAS NISANI", "en": "BATTLE SIGHT"},
     "LEO_NOTE":  {"tr": "Leopard 2 ailesi", "en": "Leopard 2 family", "de": "Leopard 2", "sv": "Leopard 2-familjen"},
 })

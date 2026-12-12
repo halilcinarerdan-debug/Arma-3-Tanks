@@ -33,3 +33,8 @@ BMP-3 / MT-LB gibi tank olmayan araçlar profilsiz kalır (yalnızca Mühimmat v
 ## Challenger 2: yükleyici koltuğu (doğrulanmadı)
 - Komutan ekranında `fullCrew [vehicle player, "", true]` ile gunner/commander dışında bir taret koltuğu bulunursa 4. satır "LOADER" çıkar, yoksa düzen aynen kalır.
 - Oyunda kontrol: Challenger 2'ye komutan olarak bin, Ctrl+T; satır çıkmıyorsa `fullCrew [vehicle player, "", true]` sonucunu (rol ve turretPath) gönder.
+
+## Challenger 2 yükleyici (profil `loader = 1`)
+- gunner/commander dışındaki taret koltuğu `loader` rolü olur (CBA/ACE menüsü: İSTASYON + MÜHİMMAT + DURUM). Yükleyici ana topun APFSDS/HESH seçimini ve yüklemesini yapar (nişancı ile aynı değişkenler).
+- Yükleyicinin SB_TankUI_turret değeri nişancı taretinin yoludur; seçim/yükleme olayı araç sahibine gider.
+- Bilinmeyen: CUP ve oyunun kendi Challenger 2'sinde yükleyici koltuğunun rolü `turret` mı. Menü başlığında "LOADER" yazmıyorsa `copyToClipboard str fullCrew [vehicle player, "", true]` sonucunu gönder.

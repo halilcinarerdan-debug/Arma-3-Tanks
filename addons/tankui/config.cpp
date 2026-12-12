@@ -41,6 +41,7 @@ class CfgFunctions {
             class drawStationM1Cmdr {};
             class drawStationCh2 {};
             class drawStationCh2Cmdr {};
+            class drawStationCh2Loader {};
             class drawStationM60 {};
             class drawStationM60Cmdr {};
             class gpsText {};
@@ -155,6 +156,7 @@ class CfgSBTankUI {
             language = "en";
             match[] = {"challenger2", "challenger_2"};
             palette = "t72";
+            loader = 1;          // gunner/commander disindaki taret koltugu = yukleyici (Challenger 2)
             station = "CH2";     // GENEL BILGI (SB referansi yok): stab/guc modlari, APFSDS/HESH/koaks, lazer
         };
         // Rus T serisi (hepsi station "T72" ekranını kullanır; sistem farkları aşağıdaki özelliklerle gelir).
@@ -209,6 +211,7 @@ class CfgSBTankUI {
         class driver    { label = "DRIVER";    tabs[] = {"station", "status"}; };
         class gunner    { label = "GUNNER";    tabs[] = {"station", "ammo", "status"}; };
         class commander { label = "COMMANDER"; tabs[] = {"station", "ammo", "status"}; };
+        class loader    { label = "LOADER";    tabs[] = {"station", "ammo", "status"}; };
         class other     { label = "CREW";      tabs[] = {"status"}; };
     };
 };

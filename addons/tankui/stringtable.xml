@@ -553,6 +553,8 @@
         <Key ID="STR_SB_en_W_COAXM60"><Original>COAX 7.62</Original></Key>
         <Key ID="STR_SB_tr_W_M85"><Original>.50 CAL (M85)</Original></Key>
         <Key ID="STR_SB_en_W_M85"><Original>.50 CAL (M85)</Original></Key>
+        <Key ID="STR_SB_tr_CH_LOADSEL"><Original>MERMI SECIMI (YUKLEYICI)</Original></Key>
+        <Key ID="STR_SB_en_CH_LOADSEL"><Original>ROUND SELECTION (LOADER)</Original></Key>
         <Key ID="STR_SB_tr_M1_BS"><Original>SAVAS NISANI</Original></Key>
         <Key ID="STR_SB_en_M1_BS"><Original>BATTLE SIGHT</Original></Key>
         <Key ID="STR_SB_tr_LEO_NOTE"><Original>Leopard 2 ailesi</Original></Key>
