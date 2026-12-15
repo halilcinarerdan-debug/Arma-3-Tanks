@@ -75,6 +75,21 @@ if (!hasInterface) exitWith {};
     "Steel Tank UI", false, 0
 ] call CBA_fnc_addSetting;
 
+["SB_TankUI_aps", "CHECKBOX",
+    ["Trophy aktif koruma (opsiyonel)", "Merkava Mk.4: komutan sayfasinda kurulursa araca yaklasan roket ve guduumlu fuzeleri imha eder (sunucu tarafi). Kapali = sayfa calismaz. Sayilar tasarim degeridir, dogrulanmadi."],
+    "Steel Tank UI", false, 1
+] call CBA_fnc_addSetting;
+
+["SB_TankUI_apsRounds", "SLIDER",
+    ["Trophy: taraf basina onleyici", "Her yan (sol/sag) icin onleyici sayisi (tasarim degeri)."],
+    "Steel Tank UI", [1, 12, 4, 0], 1
+] call CBA_fnc_addSetting;
+
+["SB_TankUI_apsRange", "SLIDER",
+    ["Trophy: onleme mesafesi (m)", "Tehdit bu mesafeye girince imha edilir (tasarim degeri)."],
+    "Steel Tank UI", [15, 60, 35, 0], 1
+] call CBA_fnc_addSetting;
+
 ["SB_TankUI_effectScale", "SLIDER",
     ["Sapma siddeti (%)", "Panel etkilerinin sapma miktari (100 = varsayilan, 0 = sapma yok)."],
     "Steel Tank UI", [0, 200, 100, 0], 0

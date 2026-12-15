@@ -396,6 +396,44 @@ def ch2_loader():
     finish(S); PAL = ""; return S
 
 
+def mk4_gunner():
+    global PAL
+    PAL = "leo"
+    S = Scene(); frame(S, 2, [("", 2), ("", 0), ("", 1)])
+    header(S, "Merkava Mk.4  |  " + lbl("SCR_STATION"), lbl("ROLE_gunner"))
+    S.spr("display", 4.9, 2.6, 7.6, 2.7); seven(S, 2.875, 2.6, "0150", 4, 1.0); S.txt(4.9, 4.4, 7, 0.5, lbl("RANGE_M"), DIMG, size=0.4)
+    for x, k, c, on in [(11.2, "L_READY", GREEN, 1), (13.5, "L_LRF", RED, 1), (15.8, "W_COAX", AMBER, 0), (18.1, "LED_STAB", GREEN, 1)]:
+        lamp_round(S, x, 2.6, lbl(k), c, on)
+    S.txt(0.9, 5.1, 8, 0.5, lbl("CH_FC_T"), DIMG, 0, 0.45)
+    for k, y, on in [("CH_FC_ON", 6.3, 1), ("CH_FC_PWR", 7.7, 0), ("CH_FC_MAN", 9.1, 0)]:
+        S.spr("label", 4.4, y, 7.4, 1.15); lamp_round(S, 1.3, y, "", GREEN, on); S.txt(2.4, y, 6.5, 0.55, lbl(k), style=0, size=0.4)
+    S.txt(10.6, 5.1, 7, 0.5, lbl("M60_GUNSEL"), DIMG, 0, 0.45)
+    for i, (k, on, n, nd) in enumerate([("AM_APFSDS", 1, "21", 2), ("AM_HEATMP", 0, "17", 2), ("AM_LAHAT", 0, "8", 2), ("W_COAXM60", 0, "900", 4)]):
+        y = 6.2 + i * 1.15
+        S.spr("label", 15.2, y, 8.8, 1.05); lamp_round(S, 10.9, y, "", AMBER, on); S.txt(12.0, y, 5, 0.55, lbl(k), style=0, size=0.4)
+        S.spr("display", 17.9, y, 3.0, 0.95); seven(S, 16.79 if nd == 4 else 17.53, y, n, nd, 0.5)
+    push(S, 2.2, 10.8, lbl("LOAD"), (0.2, 0.6, 0.25, 1)); push(S, 5.4, 10.8, lbl("LASE")); push(S, 8.6, 10.8, lbl("RESET"), (0.15, 0.15, 0.15, 1))
+    push(S, 12.0, 11.5, lbl("MK_FCS"), (0.45, 0.45, 0.45, 1)); lamp_round(S, 15.4, 11.6, lbl("L_ATGM"), GREEN, 1)
+    toggle(S, 18.4, 11.0, lbl("M60_RANGE"), 180)
+    toggle(S, 2.2, 14.2, lbl("T_RMODE"), 0); push(S, 5.6, 14.0, lbl("P_RDN"), (0.45, 0.45, 0.45, 1)); push(S, 8.8, 14.0, lbl("P_RUP"), (0.45, 0.45, 0.45, 1))
+    S.spr("display", 14.4, 14.2, 5.6, 1.9); seven(S, 12.4, 14.2, "1100", 4, 0.8); S.txt(18.0, 14.2, 3, 0.5, lbl("AVST_T"), DIMG, size=0.38)
+    finish(S); PAL = ""; return S
+
+
+def mk4_trophy():
+    global PAL
+    PAL = "leo"
+    S = Scene(); frame(S, 2, [("", 2), ("", 0), ("", 1)])
+    header(S, "Merkava Mk.4  |  " + lbl("MK_APS_T"), lbl("ROLE_commander"))
+    toggle(S, 3.0, 4.6, lbl("MK_ARMSW"), 180)
+    lamp_round(S, 9.0, 4.4, lbl("MK_ARMED"), GREEN, 1); lamp_round(S, 11.8, 4.4, lbl("MK_WARM"), AMBER, 0); lamp_round(S, 14.6, 4.4, lbl("MK_THREAT"), RED, 0)
+    for k, cx, n in [("MK_APS_L", 6.5, "4"), ("MK_APS_R", 14.5, "3")]:
+        S.txt(cx, 8.6, 7, 0.5, lbl(k), size=0.5); S.spr("display", cx, 10.2, 4.6, 1.8); seven(S, cx - 0.9, 10.2, n, 2, 0.8)
+    S.txt(1.0, 13.2, 20, 0.6, lbl("MK_ON"), DIMG, 0, 0.45)
+    push(S, 19.0, 15.0, lbl("BAL_BACK"), (0.2, 0.6, 0.25, 1))
+    finish(S); PAL = ""; return S
+
+
 def ch2_cmdr(): return leo_cmdr("t72", "W_CMDMG", "Challenger 2")
 
 def m1_cmdr(): return leo_cmdr("m1", "W_M2", "M1A2 Abrams")
@@ -484,5 +522,5 @@ def hud():
 
 if __name__ == "__main__":
     os.makedirs(OUTDIR, exist_ok=True)
-    for name, fn in [("tablet_istasyon", station), ("tablet_muhimmat", ammo), ("tablet_durum", status), ("nisangah_hud", hud), ("surucu", driver), ("komutan", cmdr), ("leo_nisanci", leo_gunner), ("leo_komutan", leo_cmdr), ("leo_surucu", leo_driver), ("m1_nisanci", m1_gunner), ("m1_komutan", m1_cmdr), ("m1_surucu", m1_driver), ("ch2_nisanci", ch2_gunner), ("m60_nisanci", m60_gunner), ("m60_komutan", m60_cmdr), ("ch2_komutan", ch2_cmdr), ("ch2_yukleyici", ch2_loader), ("t72b3_nisanci", t72b3), ("leo_balistik", leo_ball)]:
+    for name, fn in [("tablet_istasyon", station), ("tablet_muhimmat", ammo), ("tablet_durum", status), ("nisangah_hud", hud), ("surucu", driver), ("komutan", cmdr), ("leo_nisanci", leo_gunner), ("leo_komutan", leo_cmdr), ("leo_surucu", leo_driver), ("m1_nisanci", m1_gunner), ("m1_komutan", m1_cmdr), ("m1_surucu", m1_driver), ("ch2_nisanci", ch2_gunner), ("mk4_nisanci", mk4_gunner), ("mk4_trophy", mk4_trophy), ("m60_nisanci", m60_gunner), ("m60_komutan", m60_cmdr), ("ch2_komutan", ch2_cmdr), ("ch2_yukleyici", ch2_loader), ("t72b3_nisanci", t72b3), ("leo_balistik", leo_ball)]:
         fn().im.convert("RGB").save(os.path.join(OUTDIR, name + "_" + LANG + ".png")); print("yazildi", name + "_" + LANG)

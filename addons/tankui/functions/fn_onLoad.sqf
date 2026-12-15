@@ -25,6 +25,7 @@ if (_s != 1 || {_ox != 0} || {_oy != 0}) then {
 
 uiNamespace setVariable ["SB_TankUI_display", _display];
 uiNamespace setVariable ["SB_TankUI_vehicle", _veh];
+uiNamespace setVariable ["SB_mkPage", 0];
 uiNamespace setVariable ["SB_TankUI_role", _role];
 // Oyuncunun taret yolu (nişancı istasyonu işlemleri için)
 private _crew = (fullCrew _veh) select {(_x select 0) isEqualTo player};

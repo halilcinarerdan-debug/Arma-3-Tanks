@@ -33,6 +33,18 @@ switch (_station) do {
             default { [_display] call SB_fnc_drawStationCh2 };
         };
     };
+    case "MK4": {
+        switch (uiNamespace getVariable ["SB_TankUI_role", "gunner"]) do {
+            case "driver": { [_display] call SB_fnc_drawStationLeo2Driver };
+            case "loader": { [_display] call SB_fnc_drawStationMk4Loader };
+            case "commander": {
+                if ((uiNamespace getVariable ["SB_mkPage", 0]) == 2) then { [_display] call SB_fnc_drawStationMk4Trophy } else { [_display] call SB_fnc_drawStationMk4Cmdr };
+            };
+            default {
+                if ((uiNamespace getVariable ["SB_mkPage", 0]) == 1) then { [_display] call SB_fnc_drawStationMk4Data } else { [_display] call SB_fnc_drawStationMk4 };
+            };
+        };
+    };
     case "M60": {
         switch (uiNamespace getVariable ["SB_TankUI_role", "gunner"]) do {
             case "driver": { [_display] call SB_fnc_drawStationLeo2Driver };

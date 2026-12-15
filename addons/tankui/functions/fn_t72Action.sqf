@@ -11,6 +11,23 @@ private _turret = uiNamespace getVariable ["SB_TankUI_turret", [0]];
 // sayfa değiştirme ve balistik giriş düğmeleri (Leopard 2)
 if (_action == "smokearm") exitWith { _veh setVariable ["SB_smokeArmed", !(_veh getVariable ["SB_smokeArmed", false]), true] };
 
+// Merkava Mk.4: sayfa geçişleri (0 ana, 1 FCS verisi, 2 Trophy) ve Trophy kurma
+if ((_action select [0, 7]) == "mkpage_") exitWith {
+    uiNamespace setVariable ["SB_mkPage", parseNumber (_action select [7])];
+    [2] call SB_fnc_setTab;
+};
+if (_action == "aps_arm") exitWith {
+    if !(missionNamespace getVariable ["SB_TankUI_aps", false]) exitWith { systemChat "Trophy: CBA ayari kapali (Steel Tank UI > Trophy aktif koruma)." };
+    private _on = !(_veh getVariable ["SB_apsArmed", false]);
+    if (_on) then {
+        private _full = missionNamespace getVariable ["SB_TankUI_apsRounds", 4];
+        if ((_veh getVariable ["SB_apsL", -1]) < 0) then { _veh setVariable ["SB_apsL", _full, true] };
+        if ((_veh getVariable ["SB_apsR", -1]) < 0) then { _veh setVariable ["SB_apsR", _full, true] };
+        _veh setVariable ["SB_apsArmedAt", serverTime, true];
+    };
+    _veh setVariable ["SB_apsArmed", _on, true];
+};
+
 if ((_action select [0, 5]) == "page_") exitWith {
     uiNamespace setVariable ["SB_leoPage", [0, 1] select (_action == "page_bal")];
     [2] call SB_fnc_setTab;

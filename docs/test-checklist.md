@@ -38,3 +38,9 @@ BMP-3 / MT-LB gibi tank olmayan araçlar profilsiz kalır (yalnızca Mühimmat v
 - gunner/commander dışındaki taret koltuğu `loader` rolü olur (CBA/ACE menüsü: İSTASYON + MÜHİMMAT + DURUM). Yükleyici ana topun APFSDS/HESH seçimini ve yüklemesini yapar (nişancı ile aynı değişkenler).
 - Yükleyicinin SB_TankUI_turret değeri nişancı taretinin yoludur; seçim/yükleme olayı araç sahibine gider.
 - Doğrulandı (kullanıcı oyunda): yükleyici koltuğunda menü başlığı "LOADER" yazıyor, yani koltuk rolü `turret` olarak tanınıyor.
+
+## Merkava Mk.4
+1. `B_MBT_01_TUSK_F` ya da `merkava` içeren bir araca bin, Ctrl+T: İSTASYON sekmesi çıkmalı (RPT: `profil=Merkava4`).
+2. Nişancı: mermi seçimi, LOAD, FCS DATA sayfası (sıcaklık / rüzgâr / yatış değerleri akıyor mu), LAHAT satırı yalnız araçta ATGM mermisi varsa görünmeli.
+3. Komutan: TROPHY düğmesi → sayfa. CBA'da "Trophy aktif koruma" aç (sunucu ayarı), şalteri ARMED yap, 3 sn sonra ARMED lambası yanmalı; bir RPG/ATGM atılınca araca yaklaşırken ~35 m'de imha edilmeli ve sayaç düşmeli. Olmazsa RPT'deki Error satırlarını gönder.
+4. Yükleyici koltuğunda (varsa) menü başlığında LOADER ve mermi seçimi.

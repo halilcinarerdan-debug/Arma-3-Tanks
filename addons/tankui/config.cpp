@@ -42,6 +42,12 @@ class CfgFunctions {
             class drawStationCh2 {};
             class drawStationCh2Cmdr {};
             class drawStationCh2Loader {};
+            class drawStationMk4 {};
+            class drawStationMk4Data {};
+            class drawStationMk4Cmdr {};
+            class drawStationMk4Trophy {};
+            class drawStationMk4Loader {};
+            class apsTick {};
             class drawStationM60 {};
             class drawStationM60Cmdr {};
             class gpsText {};
@@ -150,6 +156,19 @@ class CfgSBTankUI {
             language = "en";
             match[] = {"m60a3", "m60"};
             station = "M60";     // SB goruntuleri + genel bilgi (kilavuz/kontrol listesi dogrulamasi yok)
+        };
+        // Merkava Mk.4 (kullanici bilgisi + genel bilgi, SB referansi yok, dogrulanmadi). "b_mbt_01_tusk": kullanicinin istegi; miras zincirindeki
+        // her sinif (ornegin Merkava'yi bu siniftan turetmis mod) bu profile duser.
+        class Merkava4 {
+            title = "MERKAVA MK.4 - CREW DISPLAY";
+            language = "en";
+            match[] = {"merkava", "b_mbt_01_tusk"};
+            palette = "leo";
+            station = "MK4";
+            loader = 1;          // gunner/commander disindaki taret koltugu = yukleyici
+            atgm = 1;            // LAHAT: yalniz araçta ATGM sinifi mermi varsa ekranda gorunur
+            atgmMin = 100;
+            atgmMax = 6000;
         };
         class Challenger2 {
             title = "CHALLENGER 2 - CREW DISPLAY";

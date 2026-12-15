@@ -80,3 +80,13 @@ Termal cihaz paneli (polarite, görüş alanı, odak, parlaklık, kontrast), lam
   LRF ON/OFF, AUTO/MAN menzil, ±100. Eklenmeyenler: TTS ayarları, MOVING/STATIONARY seçimi, hava sıcaklığı/rakım girişleri (Arma karşılığı yok / doğrulanmadı).
 - Mermi kutusunun gerçek konum yazıları doğrulanmadı; Arma'daki mermi sınıflarına göre üç tip gösteriliyor. Komutan: .50 cal (M85). Sürücü Leopard 2 ekranı ile ortak.
 - Eşleşme: `m60a3`, `m60` (miras zinciri dahil) → `CUP_B_M60A3_USMC`, `CUP_B_M60A3_TTS_USMC`, `CUP_I_M60A3_RACS`, `CUP_I_M60A3_TTS_RACSC` eşleşiyor (simülasyonla doğrulandı).
+
+## Merkava Mk.4 (kullanıcı bilgisi + genel bilgi — SB referansı yok, doğrulanmadı)
+- Kaynak: kullanıcının yapıştırdığı sistem özeti (Knight Mk.4 FCS, Trophy HV, Amcoram LWS-2, BMS, döner mermi tamburu, 4 kişilik mürettebat), genel bilgiyle karşılaştırıldı; çelişen madde bulunmadı. Sayılar (önleyici adedi, süreler) tasarım değeridir.
+- Eşleşme: `merkava` ve `b_mbt_01_tusk` (miras zincirindeki her sınıf dahil). Dikkat: `B_MBT_01_TUSK_F` oyunun kendi Slammer UP'ı; bu adı kullanan araçlar artık Merkava ekranını açar. İstemezsen CBA "Devre disi araclar" veya "Sinif eslestirme" ile değiştir.
+- Nişancı: STABILISED / POWERED / MANUAL, APFSDS-T / HEAT-MP / LAHAT (yalnız araçta ATGM sınıfı mermi varsa) / koaksiyel seçimi ve sayaçları, LOAD, LASE, RESET, LRF, menzil AUTO/MAN ve ±100; "FCS DATA" sayfası: hava sıcaklığı, yükseklik, yan rüzgâr, yatış (cant), ölçülen menzil (salt-okunur gerçek veri).
+- Yükleyici (profil `loader = 1`): APFSDS / HEAT-MP / LAHAT seçimi ve yükleme.
+- Komutan: mürettebat, saat şeridi, sayaçlar, arıza lambaları, kapak, duman + Trophy sayfası.
+- Trophy HV (opsiyonel, CBA "Trophy aktif koruma", varsayılan KAPALI, sunucu tarafı): komutan sayfasında KURULU/BEKLEME şalteri; kurulduktan 3 sn sonra araca yaklaşan roket/güdümlü füzeleri (`MissileBase`, `RocketBase`) CBA'daki mesafede (varsayılan 35 m) sol/sağ önleyici ile imha eder; taraf başına 4 önleyici, 1.5 sn bekleme. Tank mermileri önlenmez.
+- Doğrulanamayan komutlar (BI wiki erişilemedi, HTTP 403): `nearestObjects` ile mermi sınıfı arama, `deleteVehicle` ile sunucuda mermi silme, `createVehicle "SmallSecondary"`. Oyunda test edilmeli.
+- Çizilmeyenler (Arma'da karşılığı yok): otomatik hedef takibi, hunter-killer devri, MRS, LWS-2 lazer ikazı, BMS, Iron Vision / 360° kamera, 60 mm iç havan.
