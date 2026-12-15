@@ -90,3 +90,11 @@ Termal cihaz paneli (polarite, görüş alanı, odak, parlaklık, kontrast), lam
 - Trophy HV (opsiyonel, CBA "Trophy aktif koruma", varsayılan KAPALI, sunucu tarafı): komutan sayfasında KURULU/BEKLEME şalteri; kurulduktan 3 sn sonra araca yaklaşan roket/güdümlü füzeleri (`MissileBase`, `RocketBase`) CBA'daki mesafede (varsayılan 35 m) sol/sağ önleyici ile imha eder; taraf başına 4 önleyici, 1.5 sn bekleme. Tank mermileri önlenmez.
 - Doğrulanamayan komutlar (BI wiki erişilemedi, HTTP 403): `nearestObjects` ile mermi sınıfı arama, `deleteVehicle` ile sunucuda mermi silme, `createVehicle "SmallSecondary"`. Oyunda test edilmeli.
 - Çizilmeyenler (Arma'da karşılığı yok): otomatik hedef takibi, hunter-killer devri, MRS, LWS-2 lazer ikazı, BMS, Iron Vision / 360° kamera, 60 mm iç havan.
+
+## Vanilla Arma 3 tank aileleri (SB'de yok — gerçek benzerine göre, genel bilgi, doğrulanmadı)
+- Slammer (`mbt_01_cannon`, `mbt_01_tusk`; EF_*, lxWS, `B_T_*` dahil) → M1 ekranı (palet `m1`, savaş nişanı 1200 m).
+- Kuma (`mbt_03_cannon`) → Leopard 2 ekranı, İngilizce etiketler (1000 m savaş nişanı, duman atıcı şalteri, opsiyonel balistik giriş sayfası).
+- Varsuk (`mbt_02_cannon`, `mbt_02_railgun`; T-100X Futura dahil) → T-72 ekranı (4000 m lazer, ATGM yok), İngilizce etiketler. Rayli top mermisi KE/HE olarak sınıflanmazsa ekranda yanlış satır görünebilir.
+- Angara (`mbt_04_cannon`, `mbt_04_command`) → T-72B3 ekranı, İngilizce etiketler, ATGM yok.
+- Topçu/roketatar varyantları (`*_arty_*`, `*_mlrs_*`) bilerek kapsam dışı: mermi yapıları tank ateş kontrolüne uymaz.
+- Kullanıcının listesindeki 21 sınıf simülasyonla doğrulandı (hepsi bir profile düşüyor).

@@ -122,6 +122,40 @@ class CfgSBTankUI {
             station = "M1";
             bsRange = 1200;      // SB M1A2 SEP: SENSORS > RANGE varsayılan 1200, ADJUST > BATTLE SIGHT
         };
+        // ---- Vanilla Arma 3 tank aileleri (SB'de yok; gercek benzerine gore, genel bilgi, dogrulanmadi) ----
+        // Yalnizca top/komuta sinifi: topcu/roketatar varyantlari (arty, mlrs) bilerek disarida. Alt model (EF_, lxWS, ghex) miras zinciriyle ayni profile duser.
+        // Slammer (MBT_01) = M1 Abrams benzeri
+        class Slammer {
+            title = "M2 SLAMMER - CREW DISPLAY";
+            language = "en";
+            match[] = {"mbt_01_cannon", "mbt_01_tusk"};
+            palette = "m1"; station = "M1";
+            bsRange = 1200;
+        };
+        // Kuma (MBT_03) = Leopard 2A7 benzeri
+        class Kuma {
+            title = "MBT-52 KUMA - CREW DISPLAY";
+            language = "en";
+            match[] = {"mbt_03_cannon"};
+            palette = "leo"; station = "LEO2";
+            ballInputs = 1; smokeArm = 1; bsRange = 1000;
+        };
+        // Varsuk (MBT_02: T-100 Varsuk / T-100X Futura) = T-90 benzeri; ATGM yok (varsayim)
+        class Varsuk {
+            title = "T-100 VARSUK - CREW DISPLAY";
+            language = "en";
+            match[] = {"mbt_02_cannon", "mbt_02_railgun"};
+            station = "T72"; palette = "t72";
+            fcs = 2; lrfMax = 4000; lrfModes = 0; atgm = 0; atgmMin = 0; atgmMax = 0;
+        };
+        // Angara (MBT_04: T-140 / T-140K) = T-14 Armata benzeri; en yeni T-72B3 ekrani
+        class Angara {
+            title = "T-140 ANGARA - CREW DISPLAY";
+            language = "en";
+            match[] = {"mbt_04_cannon", "mbt_04_command"};
+            station = "T72B3"; palette = "t72";
+            fcs = 2; lrfMax = 4000; lrfModes = 0; atgm = 0; atgmMin = 0; atgmMax = 0;
+        };
         // Leopard 1A5: SB iç görselleri Leopard 2A4 ile aynı yapıda (kontrol ünitesi, balistik bilgisayar, termal/silah paneli);
         // bu yüzden Leopard 2 ekranı kullanılır. Savaş nişanı: balistik bilgisayar ekranı dinlenmede +100 (x10 m = 1000 m) gösteriyor.
         class Leopard1 {
