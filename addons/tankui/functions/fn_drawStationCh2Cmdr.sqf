@@ -46,7 +46,7 @@ _veh setVariable ["SB_hasLoader", _hasLoader];
 } forEach (["driver", "gunner", "commander"] + (["loader"] select [0, [0, 1] select _hasLoader]));
 
 // ---- Taret yönü: gövdeye göre saat konumu (6 7 8 9 10 11 [12] 1 2 3 4 5 6) ----
-[0.9, 7.6 + _o, 8, 0.5, "T_TURRETPOS" call _L, _dim, 0, 0.45] call _txt;
+[0.9, 7.6 + _o, 14, 0.5, "T_TURRETPOS" call _L, _dim, 0, 0.45] call _txt;
 ["display", 10.4, 8.8 + _o, 18.6, 1.25, [1, 1, 1, 1], _rectTex, [0.02, 0.02, 0.02, 1]] call _spr;
 {
     private _c = [1.9 + _forEachIndex * 1.4, 8.8 + _o, 1.3, 0.7, str _x, _dim, 2, 0.55] call _txt;

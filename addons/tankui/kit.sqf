@@ -101,8 +101,8 @@ private _invH = {
 private _header = {
     params ["_left", "_right"];
     private _w = (_sw / (_u * _asp)) - 1.6;
-    [0, 0.45, _w * 0.6, 0.7, _left, _accent, 0] call _txt;
-    [_w * 0.6, 0.45, _w * 0.4, 0.7, _right, _accent, 1] call _txt;
+    [0, 0.45, _w * 0.7, 0.7, _left, _accent, 0] call _txt;
+    [_w * 0.45, 0.45, _w * 0.55, 0.7, _right, _accent, 1] call _txt;
     [_w / 2, 1.1, _w, 0.05, [[0.35, 0.45, 0.33, 1], [0.55, 0.57, 0.55, 1]] select _leo] call _rect;
 };
 
@@ -139,9 +139,9 @@ private _lampRound = {
     if (_lensText != "") then { [_ox, _oy, 1.1, 0.5, _lensText, [0.06, 0.05, 0.02, 1], 2, 0.4] call _txt };
     if (_name != "") then {
         switch (_labelSide) do {
-            case "right": { [_ox + 0.9, _oy, 3.2, 0.5, _name, _ink, 0, 0.4] call _txt };
-            case "left":  { [_ox - 0.9 - 3.2, _oy, 3.2, 0.5, _name, _ink, 1, 0.4] call _txt };
-            default       { [_ox, _oy + 1.05, 2.6, 0.5, _name, _ink, 2, 0.38] call _txt };
+            case "right": { [_ox + 0.9, _oy, 6.0, 0.5, _name, _ink, 0, 0.4] call _txt };
+            case "left":  { [_ox - 0.9 - 6.0, _oy, 6.0, 0.5, _name, _ink, 1, 0.4] call _txt };
+            default       { [_ox, _oy + 1.05, 6.0, 0.5, _name, _ink, 2, 0.38] call _txt };
         };
     };
     _lens setVariable ["sb_col", _col];
@@ -164,7 +164,7 @@ private _lampSmall = {
     ["ring", _ox, _oy, 0.95, 0.95, [1, 1, 1, 1], _dotTex, [0.45, 0.46, 0.43, 1]] call _spr;
     private _lens = ["lens", _ox, _oy, 0.64, 0.64, _col, _dotTex, _col] call _spr;
     ["gloss", _ox - 0.1, _oy - 0.12, 0.5, 0.5, [1, 1, 1, 1], _dotTex, [1, 1, 1, 0]] call _spr;
-    if (_name != "") then { [_ox, _oy + 0.85, 2.1, 0.4, _name, _ink, 2, 0.3] call _txt };
+    if (_name != "") then { [_ox, _oy + 0.85, 4.0, 0.4, _name, _ink, 2, 0.3] call _txt };
     _lens setVariable ["sb_col", _col];
     _lens setVariable ["sb_glow", _glow];
     _lens setVariable ["sb_code", _code];
@@ -185,7 +185,7 @@ private _pushBlack = {
     private _ringC = ["ring", _ox, _oy, 1.7, 1.7, [0.45, 0.46, 0.43, 1], _dotTex, [0.45, 0.46, 0.43, 1]] call _spr;
     ["knob", _ox, _oy, 1.25, 1.25, [0.16, 0.16, 0.16, 1], _dotTex, [0.12, 0.12, 0.12, 1]] call _spr;
     ["gloss", _ox - 0.2, _oy - 0.25, 0.7, 0.7, [1, 1, 1, 0.5], _dotTex, [1, 1, 1, 0]] call _spr;
-    [_ox, _oy + 1.4, 3.0, 0.5, _name, _ink, 2, 0.38] call _txt;
+    [_ox, _oy + 1.4, 6.0, 0.5, _name, _ink, 2, 0.38] call _txt;
     [_ox, _oy, 2.0, 2.0, _act] call _inv;
     _ringC setVariable ["sb_state", _stateCode];
     _ringC setVariable ["sb_fn", {
@@ -209,7 +209,7 @@ private _toggle = {
         [_c, _x0, _y0, _len, _th, _veh call (_c getVariable "sb_ang"), _a, _s] call SB_fnc_placeRect;
     }];
     [_lever, _veh] call (_lever getVariable "sb_fn");
-    [_ox, _oy + 1.55 * _sc, 2.6, 0.5, _name, _labCol, 2, [0.4, 0.32] select (_sc < 0.9)] call _txt;
+    [_ox, _oy + 1.55 * _sc, 6.0, 0.5, _name, _labCol, 2, [0.4, 0.32] select (_sc < 0.9)] call _txt;
     [_ox, _oy, 1.8 * _sc, 2.3 * _sc, _act] call _inv;
 };
 
@@ -224,7 +224,7 @@ private _rotary = {
         _x params ["_name", "_act", "_ang"];
         private _lx = _ox + (sin _ang) * 2.45 * _sc;
         private _ly = _oy - (cos _ang) * 2.45 * _sc;
-        [_lx, _ly, 1.8 * _sc, 0.5, _name, _ink, 2, [0.46, 0.38] select (_sc < 0.9)] call _txt;
+        [_lx, _ly, 3.4 * _sc, 0.5, _name, _ink, 2, [0.46, 0.38] select (_sc < 0.9)] call _txt;
         [_lx, _ly, 1.9 * _sc, 1.0, _act] call _inv;
     } forEach _pos;
     _ptr setVariable ["sb_geo", [_ox call _fx, _oy call _fy, _u * 1.0 * _sc, _u * 0.26 * _sc, _asp, _sgn]];
@@ -265,7 +265,7 @@ private _push = {
     ["lens", _ox, _oy, 1.2, 1.2, _cap, _dotTex, _cap] call _spr;
     ["gloss", _ox - 0.2, _oy - 0.25, 0.8, 0.8, [1, 1, 1, 1], _dotTex, [1, 1, 1, 0]] call _spr;
     [_ox, _oy, 2.0, 2.0, _act] call _inv;
-    [_ox, _oy + 1.4, 3.2, 0.5, _name] call _txt     // etiket denetimini döndürür (dinamik metin için)
+    [_ox, _oy + 1.4, 6.0, 0.5, _name] call _txt     // etiket denetimini döndürür (dinamik metin için)
 };
 
 // ---- 7 segmentli ekran: n hane, k ölçek, _codeText araç alır, metin döner ----

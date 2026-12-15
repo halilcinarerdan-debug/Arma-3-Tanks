@@ -86,8 +86,8 @@ def frame(S, active, labels):
 def header(S, left, right):
     w = sw / u - 1.6
     ac = (0.9, 0.92, 0.9, 1) if PAL else dim
-    S.txt(0, 0.45, w * 0.6, 0.7, left, ac, 0)
-    S.txt(w * 0.6, 0.45, w * 0.4, 0.7, right, ac, 1)
+    S.txt(0, 0.45, w * 0.7, 0.7, left, ac, 0)
+    S.txt(w * 0.45, 0.45, w * 0.55, 0.7, right, ac, 1)
     S.rect(w / 2, 1.1, w, 0.05, (0.55, 0.57, 0.55, 1) if PAL else (0.35, 0.45, 0.33, 1))
 
 def lamp(S, ox, oy, name, col, on, pw=3.4):
@@ -103,29 +103,29 @@ def lamp_round(S, ox, oy, name, col, on, side="below"):
     S.spr("@dot", ox, oy, 1.5, 1.5, (col[0], col[1], col[2], 0.25 if on else 0))
     sq = PAL in ("leo", "m1"); S.spr("ring_sq" if sq else "ring", ox, oy, 1.25, 1.25); S.spr("lens_sq" if sq else "lens", ox, oy, 0.85, 0.85, k); S.spr("gloss", ox - 0.14, oy - 0.16, 0.7, 0.7)
     if name:
-        if side == "right": S.txt(ox + 0.9, oy, 3.2, 0.5, name, style=0, size=0.4)
-        else: S.txt(ox, oy + 1.05, 2.6, 0.5, name, size=0.38)
+        if side == "right": S.txt(ox + 0.9, oy, 6.0, 0.5, name, style=0, size=0.4)
+        else: S.txt(ox, oy + 1.05, 6.0, 0.5, name, size=0.38)
 
 def lamp_small(S, ox, oy, name, col, on):
     k = col if on else tuple(c * 0.14 for c in col[:3]) + (1,)
     S.spr("@dot", ox, oy, 1.2, 1.2, (col[0], col[1], col[2], 0.22 if on else 0))
     S.spr("ring", ox, oy, 0.95, 0.95); S.spr("lens", ox, oy, 0.64, 0.64, k); S.spr("gloss", ox - 0.1, oy - 0.12, 0.5, 0.5)
-    if name: S.txt(ox, oy + 0.85, 2.1, 0.4, name, size=0.3)
+    if name: S.txt(ox, oy + 0.85, 4.0, 0.4, name, size=0.3)
 
 def push_black(S, ox, oy, name, on):
     S.spr("recess", ox, oy, 2.1, 2.1); S.spr("ring", ox, oy, 1.7, 1.7, (0.25, 0.95, 0.35, 1) if on else (0.45, 0.46, 0.43, 1))
     S.spr("knob", ox, oy, 1.25, 1.25, (0.16, 0.16, 0.16, 1)); S.spr("gloss", ox - 0.2, oy - 0.25, 0.7, 0.7, (1, 1, 1, 0.5))
-    S.txt(ox, oy + 1.4, 3.0, 0.5, name, size=0.38)
+    S.txt(ox, oy + 1.4, 6.0, 0.5, name, size=0.38)
 
 def toggle(S, ox, oy, name, ang, sc=1.0, lab=None):
     S.spr("recess", ox, oy, 1.7 * sc, 1.7 * sc); S.spr("ring", ox, oy, 1.15 * sc, 1.15 * sc)
     S.bar(S.U(ox), S.V(oy), u * 1.0 * sc, u * 0.3 * sc, ang, (1, 1, 1, 1), "lever")
-    S.txt(ox, oy + 1.55 * sc, 2.6, 0.5, name, lab if lab else (0.84, 0.86, 0.8, 1), size=0.4 if sc >= 0.9 else 0.32)
+    S.txt(ox, oy + 1.55 * sc, 6.0, 0.5, name, lab if lab else (0.84, 0.86, 0.8, 1), size=0.4 if sc >= 0.9 else 0.32)
 
 def rotary(S, ox, oy, pos, idx, sc=1.0):
     S.spr("recess", ox, oy, 3.3 * sc, 3.3 * sc); S.spr("knob", ox, oy, 2.6 * sc, 2.6 * sc); S.spr("recess", ox, oy, 1.5 * sc, 1.5 * sc)
     for n, _, a in pos:
-        S.txt(ox + math.sin(math.radians(a)) * 2.45 * sc, oy - math.cos(math.radians(a)) * 2.45 * sc, 1.8 * sc, 0.5, n, size=0.46 if sc >= 0.9 else 0.38)
+        S.txt(ox + math.sin(math.radians(a)) * 2.45 * sc, oy - math.cos(math.radians(a)) * 2.45 * sc, 3.4 * sc, 0.5, n, size=0.46 if sc >= 0.9 else 0.38)
     S.bar(S.U(ox), S.V(oy), u * 1.0 * sc, u * 0.26 * sc, pos[idx][2], (0.95, 0.95, 0.9, 1))
 
 def gauge(S, ox, oy, r, name, mx, a0, a1, val, needle):
@@ -138,7 +138,7 @@ def gauge(S, ox, oy, r, name, mx, a0, a1, val, needle):
 
 def push(S, ox, oy, name, cap=(0.72, 0.1, 0.1, 1)):
     S.spr("recess", ox, oy, 2.0, 2.0); S.spr("ring", ox, oy, 1.65, 1.65); S.spr("lens", ox, oy, 1.2, 1.2, cap)
-    S.spr("gloss", ox - 0.2, oy - 0.25, 0.8, 0.8); S.txt(ox, oy + 1.4, 3.2, 0.5, name)
+    S.spr("gloss", ox - 0.2, oy - 0.25, 0.8, 0.8); S.txt(ox, oy + 1.4, 6.0, 0.5, name)
 
 SEG = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg", "-": "g", " ": "", "A": "abcefg", "F": "aefg", "b": "cdefg", "d": "bcdeg"}
 def seven(S, ox, oy, text, n=4, k=1.0):
@@ -175,7 +175,7 @@ def station():
     # mermi seçici, yükle, sayaç
     rotary(S, 3.0, 12.3, [(lbl("SEL_OFF"), "", -75), (lbl("SEL_KE"), "", -25), (lbl("SEL_HEAT"), "", 25), (lbl("SEL_HE"), "", 75)], 1)
     S.txt(3.0, 15.2, 5, 0.5, lbl("SEL_TITLE")); push(S, 6.9, 14.4, lbl("LOAD"), (0.2, 0.6, 0.25, 1))
-    gauge(S, 9.8, 13.3, 1.4, "gauge_ammo", 11, -115, 115, 7, (0.05, 0.05, 0.05, 1)); S.txt(9.8, 15.2, 3.4, 0.5, lbl("AMMO_COUNT"), size=0.4)
+    gauge(S, 9.8, 13.3, 1.4, "gauge_ammo", 11, -115, 115, 7, (0.05, 0.05, 0.05, 1)); S.txt(9.8, 15.2, 6.0, 0.5, lbl("AMMO_COUNT"), size=0.4)
     # LRF ekranı ve lambalar
     S.spr("display", 13.6, 2.6, 5.6, 2.7); seven(S, 11.575, 2.6, "1273")
     lamp_round(S, 18.0, 2.3, lbl("L_LRF"), GREEN, 1); lamp_round(S, 19.6, 2.3, lbl("L_READY"), RED, 1)
@@ -185,8 +185,8 @@ def station():
     L = 3.1 * 0.98 * u; S.bar(S.U(14.4), S.V(8.4), L, L * 0.16, -80 + 160 * 12.7 / 30, (1, 0.45, 0.1, 1)); S.spr("knob", 14.4, 8.4, 0.55, 0.55, (0.7, 0.7, 0.7, 1))
     lamp_round(S, 14.4, 6.9, "", RED, 1); S.txt(14.4, 9.6, 6, 0.5, lbl("RANGE"), size=0.42)
     push(S, 12.4, 11.6, lbl("LASE")); push(S, 15.4, 11.6, lbl("RESET"), (0.15, 0.15, 0.15, 1))
-    toggle(S, 19.0, 11.3, lbl("T_MODE"), 0); S.txt(18.0, 9.9, 1.4, 0.5, "1200", size=0.4); S.txt(20.0, 9.9, 1.4, 0.5, "1800", size=0.4)
-    push_black(S, 12.5, 14.3, lbl("T_DELTA"), 1); push_black(S, 14.9, 14.3, lbl("T_STAB"), 0); push_black(S, 17.3, 14.3, lbl("T_HYDR"), 0); toggle(S, 19.4, 14.5, lbl("T_LRFON"), 0)
+    toggle(S, 19.0, 11.3, lbl("T_MODE"), 0); S.txt(18.0, 9.9, 1.4, 0.5, "1200", size=0.4); S.txt(19.7, 9.9, 2.4, 0.5, "1800", size=0.4)
+    push_black(S, 12.5, 14.3, lbl("T_DELTA"), 1); push_black(S, 14.9, 14.3, lbl("T_STAB"), 0); push_black(S, 17.3, 14.3, lbl("T_HYDR"), 0); toggle(S, 19.0, 14.5, lbl("T_LRFON"), 0)
     finish(S); PAL = ""; return S
 
 # ---------------------------------------------------------------- MUHIMMAT
@@ -273,7 +273,7 @@ def leo_gunner():
         S.spr("display", 17.9, y, 3.0, 1.0); seven(S, 16.79 if nd == 4 else 17.53, y, n, nd, 0.55)
     push(S, 2.2, 10.8, lbl("LOAD"), (0.2, 0.6, 0.25, 1)); push(S, 5.4, 10.8, lbl("LASE")); push(S, 8.6, 10.8, lbl("RESET"), (0.15, 0.15, 0.15, 1))
     push(S, 11.8, 10.8, lbl("P_SS1500"), (0.45, 0.45, 0.45, 1)); push(S, 15.0, 10.8, lbl("P_BSL") + " 1000", (0.45, 0.45, 0.45, 1))
-    toggle(S, 18.4, 11.0, lbl("T_LRFON"), 180)
+    toggle(S, 17.8, 11.0, lbl("T_LRFON"), 180)
     toggle(S, 2.2, 14.2, lbl("T_RMODE"), 0); push(S, 5.6, 14.0, lbl("P_RDN"), (0.45, 0.45, 0.45, 1)); push(S, 8.8, 14.0, lbl("P_RUP"), (0.45, 0.45, 0.45, 1))
     S.spr("display", 14.4, 14.2, 5.6, 1.9); seven(S, 12.4, 14.2, "1100", 4, 0.8); S.txt(18.0, 14.2, 3, 0.5, lbl("AVST_T"), DIMG, size=0.38)
     finish(S); PAL = ""; return S
@@ -286,7 +286,7 @@ def leo_cmdr(pal="leo", mg2="W_MG2", veh="Leopard 2A6"):
     for i, (r, n, hp) in enumerate([("driver", "Baranov", 100), ("gunner", "hcinar33", 100), ("commander", "Sudakov", 85)]):
         y = 2.8 + i * 1.6
         S.spr("label", 7.4, y, 14.2, 1.3); S.txt(0.9, y, 13, 0.7, lbl("ROLE_" + r) + ":  " + n + "   %d%%" % hp, style=0, size=0.5)
-    S.txt(0.9, 7.6, 8, 0.5, lbl("T_TURRETPOS"), DIMG, 0, 0.45)
+    S.txt(0.9, 7.6, 14, 0.5, lbl("T_TURRETPOS"), DIMG, 0, 0.45)
     S.spr("display", 10.4, 8.8, 18.6, 1.25)
     for i, n in enumerate([6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6]):
         S.txt(1.9 + i * 1.4, 8.8, 1.3, 0.7, str(n), (1, 0.72, 0.15, 1) if i == 6 else (0.45, 0.55, 0.43, 1), size=0.55)
@@ -331,7 +331,7 @@ def m1_gunner():
         S.spr("label", 15.2, y, 8.8, 1.15); lamp_round(S, 10.9, y, "", AMBER, on); S.txt(12.0, y, 5, 0.55, lbl(k), style=0, size=0.4)
         S.spr("display", 17.9, y, 3.0, 1.0); seven(S, 16.79 if nd == 4 else 17.53, y, n, nd, 0.55)
     push(S, 2.2, 10.8, lbl("LOAD"), (0.2, 0.6, 0.25, 1)); push(S, 5.4, 10.8, lbl("LASE")); push(S, 8.6, 10.8, lbl("RESET"), (0.15, 0.15, 0.15, 1))
-    push(S, 11.8, 10.8, lbl("M1_BS"), (0.45, 0.45, 0.45, 1)); toggle(S, 18.4, 11.0, lbl("M1_RANGE"), 180)
+    push(S, 11.8, 10.8, lbl("M1_BS"), (0.45, 0.45, 0.45, 1)); toggle(S, 17.8, 11.0, lbl("M1_RANGE"), 180)
     toggle(S, 2.2, 14.2, lbl("T_RMODE"), 0); push(S, 5.6, 14.0, lbl("P_RDN"), (0.45, 0.45, 0.45, 1)); push(S, 8.8, 14.0, lbl("P_RUP"), (0.45, 0.45, 0.45, 1))
     S.spr("display", 14.4, 14.2, 5.6, 1.9); seven(S, 12.4, 14.2, "1100", 4, 0.8); S.txt(18.0, 14.2, 3, 0.5, lbl("AVST_T"), DIMG, size=0.38)
     finish(S); PAL = ""; return S
@@ -353,7 +353,7 @@ def ch2_gunner():
         S.spr("label", 15.2, y, 8.8, 1.15); lamp_round(S, 10.9, y, "", AMBER, on); S.txt(12.0, y, 5, 0.55, lbl(k), style=0, size=0.4)
         S.spr("display", 17.9, y, 3.0, 1.0); seven(S, 16.79 if nd == 4 else 17.53, y, n, nd, 0.55)
     push(S, 2.2, 10.8, lbl("LOAD"), (0.2, 0.6, 0.25, 1)); push(S, 5.4, 10.8, lbl("LASE")); push(S, 8.6, 10.8, lbl("RESET"), (0.15, 0.15, 0.15, 1))
-    toggle(S, 18.4, 11.0, lbl("CH_RANGE"), 180)
+    toggle(S, 17.8, 11.0, lbl("CH_RANGE"), 180)
     toggle(S, 2.2, 14.2, lbl("T_RMODE"), 0); push(S, 5.6, 14.0, lbl("P_RDN"), (0.45, 0.45, 0.45, 1)); push(S, 8.8, 14.0, lbl("P_RUP"), (0.45, 0.45, 0.45, 1))
     S.spr("display", 14.4, 14.2, 5.6, 1.9); seven(S, 12.4, 14.2, "1100", 4, 0.8); S.txt(18.0, 14.2, 3, 0.5, lbl("AVST_T"), DIMG, size=0.38)
     finish(S); PAL = ""; return S
@@ -375,7 +375,7 @@ def m60_gunner():
         S.spr("label", 15.2, y, 8.8, 1.05); lamp_round(S, 10.9, y, "", AMBER, on); S.txt(12.0, y, 5, 0.55, lbl(k), style=0, size=0.4)
         S.spr("display", 17.9, y, 3.0, 0.95); seven(S, 16.79 if nd == 4 else 17.53, y, n, nd, 0.5)
     push(S, 2.2, 10.8, lbl("LOAD"), (0.2, 0.6, 0.25, 1)); push(S, 5.4, 10.8, lbl("LASE")); push(S, 8.6, 10.8, lbl("RESET"), (0.15, 0.15, 0.15, 1))
-    toggle(S, 18.4, 11.0, lbl("M60_RANGE"), 180)
+    toggle(S, 17.8, 11.0, lbl("M60_RANGE"), 180)
     toggle(S, 2.2, 14.2, lbl("T_RMODE"), 0); push(S, 5.6, 14.0, lbl("P_RDN"), (0.45, 0.45, 0.45, 1)); push(S, 8.8, 14.0, lbl("P_RUP"), (0.45, 0.45, 0.45, 1))
     S.spr("display", 14.4, 14.2, 5.6, 1.9); seven(S, 12.4, 14.2, "1100", 4, 0.8); S.txt(18.0, 14.2, 3, 0.5, lbl("AVST_T"), DIMG, size=0.38)
     finish(S); PAL = ""; return S
@@ -413,8 +413,8 @@ def mk4_gunner():
         S.spr("label", 15.2, y, 8.8, 1.05); lamp_round(S, 10.9, y, "", AMBER, on); S.txt(12.0, y, 5, 0.55, lbl(k), style=0, size=0.4)
         S.spr("display", 17.9, y, 3.0, 0.95); seven(S, 16.79 if nd == 4 else 17.53, y, n, nd, 0.5)
     push(S, 2.2, 10.8, lbl("LOAD"), (0.2, 0.6, 0.25, 1)); push(S, 5.4, 10.8, lbl("LASE")); push(S, 8.6, 10.8, lbl("RESET"), (0.15, 0.15, 0.15, 1))
-    push(S, 12.0, 11.5, lbl("MK_FCS"), (0.45, 0.45, 0.45, 1)); lamp_round(S, 15.4, 11.6, lbl("L_ATGM"), GREEN, 1)
-    toggle(S, 18.4, 11.0, lbl("M60_RANGE"), 180)
+    push(S, 12.0, 11.5, lbl("MK_FCS"), (0.45, 0.45, 0.45, 1)); lamp_round(S, 14.4, 11.6, lbl("L_ATGM"), GREEN, 1)
+    toggle(S, 17.8, 11.0, lbl("M60_RANGE"), 180)
     toggle(S, 2.2, 14.2, lbl("T_RMODE"), 0); push(S, 5.6, 14.0, lbl("P_RDN"), (0.45, 0.45, 0.45, 1)); push(S, 8.8, 14.0, lbl("P_RUP"), (0.45, 0.45, 0.45, 1))
     S.spr("display", 14.4, 14.2, 5.6, 1.9); seven(S, 12.4, 14.2, "1100", 4, 0.8); S.txt(18.0, 14.2, 3, 0.5, lbl("AVST_T"), DIMG, size=0.38)
     finish(S); PAL = ""; return S

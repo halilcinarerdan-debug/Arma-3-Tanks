@@ -69,8 +69,8 @@ _pl setVariable ["sb_fn", { params ["_c", "_veh"]; _c ctrlSetText ((["LOAD", "LO
 [5.4, 10.8, "LASE" call _L, "lase"] call _push;
 [8.6, 10.8, "RESET" call _L, "reset", [0.15, 0.15, 0.15, 1]] call _push;
 [12.0, 11.5, "MK_FCS" call _L, "mkpage_1", [0.45, 0.45, 0.45, 1]] call _push;
-if (_hasAtgm) then { [15.4, 11.6, "L_ATGM" call _L, _green, {[_this] call SB_fnc_atgmReady}] call _lampRound };
-[18.4, 11.0, "M60_RANGE" call _L, "lrfon", {[180, 0] select (_this getVariable ["SB_lrfOn", false])}] call _toggle;
+if (_hasAtgm) then { [14.4, 11.6, "L_ATGM" call _L, _green, {[_this] call SB_fnc_atgmReady}] call _lampRound };
+[17.8, 11.0, "M60_RANGE" call _L, "lrfon", {[180, 0] select (_this getVariable ["SB_lrfOn", false])}] call _toggle;
 
 // ---- Satır B: menzil elle/oto ----
 [2.2, 14.2, "T_RMODE" call _L, "rngmode", {[0, 180] select (_this getVariable ["SB_rngMan", false])}] call _toggle;

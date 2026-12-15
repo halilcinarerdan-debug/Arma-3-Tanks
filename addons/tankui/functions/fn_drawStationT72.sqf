@@ -73,7 +73,7 @@ _pl setVariable ["sb_fn", { params ["_c", "_veh"]; _c ctrlSetText ((["LOAD", "LO
         22 - (([_this, _t, 'KE'] call SB_fnc_ammoCount) + ([_this, _t, 'HEAT'] call SB_fnc_ammoCount) + ([_this, _t, 'HE'] call SB_fnc_ammoCount))
     }
 ", [0.05, 0.05, 0.05, 1], [0.9, 0.9, 0.85, 1]] call _gauge;
-[9.8, 15.2, 3.4, 0.5, "AMMO_COUNT" call _L, _ink, 2, 0.4] call _txt;
+[9.8, 15.2, 6.0, 0.5, "AMMO_COUNT" call _L, _ink, 2, 0.4] call _txt;
 
 // ---- Sağ küme: LRF ekranı + lambalar ----
 ["display", 13.6, 2.6, 5.6, 2.7, [1, 1, 1, 1], _rectTex, [0.02, 0.02, 0.02, 1]] call _spr;
@@ -94,13 +94,13 @@ _pl setVariable ["sb_fn", { params ["_c", "_veh"]; _c ctrlSetText ((["LOAD", "LO
 if (([_veh, "lrfModes", 1] call SB_fnc_tProfile) > 0) then {
     [19.0, 11.3, "T_MODE" call _L, "mode", {[0, -40, 40] select (_this getVariable ["SB_lrfMode", 0])}] call _toggle;
     [18.0, 9.9, 1.4, 0.5, "1200", _ink, 2, 0.4] call _txt;
-    [20.0, 9.9, 1.4, 0.5, "1800", _ink, 2, 0.4] call _txt;
+    [19.7, 9.9, 2.4, 0.5, "1800", _ink, 2, 0.4] call _txt;
 };
 
 // ---- Şalter sırası: Delta-d / stabilizasyon / hidrolik + LRF açma (kılavuz s.27-28) ----
 [12.5, 14.3, "T_DELTA" call _L, "delta", {_this getVariable ["SB_delta", false]}] call _pushBlack;
 [14.9, 14.3, "T_STAB" call _L, "stab", {_this getVariable ["SB_stab", false]}] call _pushBlack;
 [17.3, 14.3, "T_HYDR" call _L, "hydr", {_this getVariable ["SB_hydr", false]}] call _pushBlack;
-[19.4, 14.5, "T_LRFON" call _L, "lrfon", {[180, 0] select (_this getVariable ["SB_lrfOn", false])}] call _toggle;
+[19.0, 14.5, "T_LRFON" call _L, "lrfon", {[180, 0] select (_this getVariable ["SB_lrfOn", false])}] call _toggle;
 
 call _finish;
