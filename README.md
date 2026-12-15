@@ -197,4 +197,4 @@ CBA → Steel Tank UI → **Devre disi araclar** (client): virgül/noktalı virg
 ## Araç tanınmıyorsa (yalnızca Mühimmat ve Durum sekmesi görünüyorsa)
 
 Araç hiçbir profile eşleşmemiş demektir; menü açılınca sohbette sınıf adı yazar. CBA → Steel Tank UI → **Sinif eslestirme** alanına `sinif=Profil` yazın
-(örn. `leopard2a6=Leopard2`; birden çoksa `;` ile ayırın). Profiller: Leopard2, Leopard1, Strv122, M1A2, T72B3, T72B, T72, T80, T90. Sınıf adının küçük harfli bir parçası yeter.
+(örn. `leopard2a6=Leopard2`; birden çoksa `;` ile ayırın). Profiller: Leopard2, Leopard1, Strv122, M1A2, M60A3, Challenger2, Merkava4, Slammer, Kuma, Varsuk, Angara, T72B3, T72B, T72, T80, T90. Sınıf adının küçük harfli bir parçası yeter.
