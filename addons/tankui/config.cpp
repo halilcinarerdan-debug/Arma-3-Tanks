@@ -157,12 +157,12 @@ class CfgSBTankUI {
             match[] = {"m60a3", "m60"};
             station = "M60";     // SB goruntuleri + genel bilgi (kilavuz/kontrol listesi dogrulamasi yok)
         };
-        // Merkava Mk.4 (kullanici bilgisi + genel bilgi, SB referansi yok, dogrulanmadi). "b_mbt_01_tusk": kullanicinin istegi; miras zincirindeki
-        // her sinif (ornegin Merkava'yi bu siniftan turetmis mod) bu profile duser.
+        // Merkava Mk.4 (kullanici bilgisi + genel bilgi, SB referansi yok, dogrulanmadi). Sadece sinif adinda "merkava" gecenler (miras zinciri dahil);
+        // vanilla araclar (ornegin B_MBT_01_TUSK_F) bilerek BAGLANMADI: istenirse CBA "Sinif eslestirme" ile (b_mbt_01_tusk_f=Merkava4) elle baglanir.
         class Merkava4 {
             title = "MERKAVA MK.4 - CREW DISPLAY";
             language = "en";
-            match[] = {"merkava", "b_mbt_01_tusk"};
+            match[] = {"merkava"};
             palette = "leo";
             station = "MK4";
             loader = 1;          // gunner/commander disindaki taret koltugu = yukleyici
